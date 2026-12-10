@@ -1,7 +1,7 @@
 package dades.fitxers
 
-import logica.Objecte // Importa la clase "Objecte" desde el paquete "logica"
-import java.io.File // Importa la clase "File" para manejar archivos
+import logica.Objecte
+import java.io.File
 
 class CatalegFitxerRepository {
 
@@ -11,7 +11,6 @@ class CatalegFitxerRepository {
         // Lista para almacenar los objetos leídos del archivo
         val objectes = mutableListOf<Objecte>()
 
-        // Intenta leer el archivo CSV
         try {
             val fitxer = File(ruta)
 
@@ -35,18 +34,34 @@ class CatalegFitxerRepository {
                     continue
                 }
 
-                // Convierte los campos en un objeto "Objecte"
+                // Convierte el identificador a entero
+                val id = camps[0].toIntOrNull()
+
+                if (id == null) {
+                    println("Error: identificador incorrecto: ${camps[0]}")
+                    continue
+                }
+
+                // Convierte el campo esAgafable a booleano
+                val esAgafable = camps[3].toBooleanStrictOrNull()
+
+                if (esAgafable == null) {
+                    println("Error: valor booleano incorrecto: ${camps[3]}")
+                    continue
+                }
+
+                // Crea un objeto con los datos del CSV
                 val objecte = Objecte(
-                    id = camps[0].toInt(),
+                    id = id,
                     nom = camps[1],
                     descripcio = camps[2],
-                    esAgafable = camps[3].toBoolean()
+                    esAgafable = esAgafable
                 )
 
+                // Añade el objeto a la lista
                 objectes.add(objecte)
             }
 
-        // Captura cualquier excepción que ocurra durante la lectura del archivo
         } catch (e: Exception) {
             println("Error al leer el archivo CSV: ${e.message}")
         }
