@@ -1,5 +1,7 @@
 package dades.fitxers
 
+import java.io.File
+
 class DemoAccesFitxers {
 
     fun demo() {
@@ -12,10 +14,30 @@ class DemoAccesFitxers {
         // Convierte el archivo CSV a JSON
         conversor.convertirCsvAJson(rutaCsv, rutaJson)
     }
+
+    fun demoAccesSeqüencial() {
+
+        // Ruta del archivo CSV
+        val fitxer = File("src/main/resources/objectes.csv")
+
+        // Comprueba si el archivo existe antes de intentar leerlo
+        if (fitxer.exists()) {
+
+            // Lee y muestra el contenido del archivo línea por línea
+            fitxer.forEachLine { linia ->
+                println(linia)
+            }
+
+        } else {
+            println("Error: el archivo no existe.")
+        }
+    }
 }
 
-// Punto de entrada temporal para ejecutar la demostración
+// Punto de entrada del programa
 fun main() {
-    val demo = DemoAccesFitxers() // Crea una instancia de la clase DemoAccesFitxers
-    demo.demo()
+    val demo = DemoAccesFitxers()
+
+    // Prueba de lectura secuencial
+    demo.demoAccesSeqüencial()
 }
