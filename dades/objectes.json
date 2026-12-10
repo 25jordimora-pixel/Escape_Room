@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nom": "Llave",
+    "descripcio": "Llave para abrir la primera puerta",
+    "esAgafable": true
+  },
+  {
+    "id": 2,
+    "nom": "Linterna",
+    "descripcio": "Permite iluminar habitaciones oscuras",
+    "esAgafable": true
+  },
+  {
+    "id": 3,
+    "nom": "Mapa",
+    "descripcio": "Mapa de las diferentes salas",
+    "esAgafable": true
+  },
+  {
+    "id": 4,
+    "nom": "Puerta",
+    "descripcio": "Puerta que bloquea el camino",
+    "esAgafable": false
+  },
+  {
+    "id": 5,
+    "nom": "Llibre",
+    "descripcio": "Libro con pistas para resolver acertijos",
+    "esAgafable": true
+  },
+  {
+    "id": 6,
+    "nom": "Cofre",
+    "descripcio": "Cofre que contiene objetos importantes",
+    "esAgafable": false
+  }
+]
