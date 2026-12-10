@@ -1,0 +1,7 @@
+id,nom,descripcio,esAgafable
+1,Llave,Llave para abrir la primera puerta,true
+2,Linterna,Permite iluminar habitaciones oscuras,true
+3,Mapa,Mapa de las diferentes salas,true
+4,Puerta,Puerta que bloquea el camino,false
+5,Llibre,Libro con pistas para resolver acertijos,true
+6,Cofre,Cofre que contiene objetos importantes,false
