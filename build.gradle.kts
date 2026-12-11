@@ -17,7 +17,7 @@ kotlin {
 }
 
 application {
-    mainClass.set("MainKt")
+    mainClass.set("dades.fitxers.GestioFitxersKt")
 }
 
 // Necesario para que el juego pueda leer comandos del teclado con ./gradlew run
