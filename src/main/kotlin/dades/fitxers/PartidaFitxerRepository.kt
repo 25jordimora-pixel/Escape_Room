@@ -30,21 +30,48 @@ class PartidaFitxerRepository {
 
     // Recupera una partida desde un archivo JSON
     fun carregarPartida(ruta: String): PartidaGuardada? {
-        return try {
-            val fitxer = File(ruta) // Verifica si el archivo existe
 
+        return try {
+
+            val fitxer = File(ruta)
+
+            // Comprueba si el archivo existe
             if (!fitxer.exists()) {
                 println("Error: el archivo de la partida no existe.")
                 return null
             }
 
-            // Lee el JSON y lo convierte en una partida
-            val json = fitxer.readText()
-            gson.fromJson(json, PartidaGuardada::class.java)
+            // Comprueba que sea un archivo y no una carpeta
+            if (!fitxer.isFile) {
+                println("Error: la ruta indicada no es un archivo.")
+                return null
+            }
 
-        } catch (e: Exception) {
+            // Lee el contenido del archivo
+            val json = fitxer.readText()
+
+            // Comprueba que el archivo no esté vacío
+            if (json.isBlank()) {
+                println("Error: el archivo JSON está vacío.")
+                return null
+            }
+
+            // Convierte el JSON en una partida
+            val partida = gson.fromJson(json, PartidaGuardada::class.java)
+
+            // Comprueba que se haya podido recuperar la partida
+            if (partida == null) {
+                println("Error: no se ha podido recuperar la partida.")
+                return null
+            }
+
+            partida
+
+            } catch (e: Exception) {
+
             println("Error al cargar la partida: ${e.message}")
             null
+
         }
     }
 }

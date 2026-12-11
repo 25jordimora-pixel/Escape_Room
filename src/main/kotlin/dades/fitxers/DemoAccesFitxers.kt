@@ -93,14 +93,3 @@ class DemoAccesFitxers {
         }
     }
 }
-
-// Punto de entrada del programa
-fun main() {
-    val demo = DemoAccesFitxers()
-
-    // Prueba de lectura secuencial
-    demo.demoAccesSeqüencial()
-
-    // Prueba de lectura aleatoria
-    demo.demoAccesAleatori()
-}

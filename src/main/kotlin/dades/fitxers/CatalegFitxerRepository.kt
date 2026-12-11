@@ -20,8 +20,20 @@ class CatalegFitxerRepository {
                 return emptyList()
             }
 
+            // Comprueba que sea un archivo
+            if (!fitxer.isFile) {
+                println("Error: la ruta indicada no es un archivo.")
+                return emptyList()
+            }
+
             // Lee todas las líneas del archivo
             val linies = fitxer.readLines()
+
+            // Comprueba que el archivo no esté vacío
+            if (linies.isEmpty()) {
+                println("Error: el archivo CSV está vacío.")
+                return emptyList()
+            }
 
             // Recorre las líneas, saltándose la cabecera
             for (linia in linies.drop(1)) {

@@ -106,14 +106,3 @@ class GestioFitxers {
         }   
     }
 }
-
-// Punto de entrada del programa
-fun main() {
-
-    val gestio = GestioFitxers()
-
-    gestio.crearFitxer() // Crea el archivo de prueba
-    gestio.copiarFitxer()
-    gestio.moureFitxer()
-    gestio.eliminarFitxer()
-}
