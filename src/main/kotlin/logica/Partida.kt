@@ -36,4 +36,17 @@ class Partida(
     fun finalitzar() {
         finalitzada = true
     }
+
+    // Restaura el estado de una partida guardada
+    fun restaurarEstat(
+        sala: Int,
+        estaIniciada: Boolean,
+        estaFinalitzada: Boolean
+    ) {
+        if (sala in sales.indices) {
+            salaActual = sala
+            iniciada = estaIniciada
+            finalitzada = estaFinalitzada
+        }
+    }
 }
