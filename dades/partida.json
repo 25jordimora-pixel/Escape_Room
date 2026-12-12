@@ -1,0 +1,21 @@
+{
+  "nomJugador": "Jordi",
+  "puntuacio": 100,
+  "salaActual": 1,
+  "iniciada": true,
+  "finalitzada": false,
+  "inventari": [
+    {
+      "id": 1,
+      "nom": "Llave",
+      "descripcio": "Abre la primera puerta",
+      "esAgafable": true
+    },
+    {
+      "id": 2,
+      "nom": "Linterna",
+      "descripcio": "Ilumina habitaciones",
+      "esAgafable": true
+    }
+  ]
+}

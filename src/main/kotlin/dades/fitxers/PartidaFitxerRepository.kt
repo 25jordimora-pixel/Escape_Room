@@ -4,6 +4,7 @@ import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import dades.PartidaGuardada
 import java.io.File
+import logica.Partida
 
 class PartidaFitxerRepository {
 
@@ -73,5 +74,20 @@ class PartidaFitxerRepository {
             null
 
         }
+    }
+
+    // Guarda los datos de una partida real del juego
+    fun guardarPartidaActual(partida: Partida, ruta: String) {
+
+        val partidaGuardada = PartidaGuardada(
+            nomJugador = partida.jugador.nom,
+            puntuacio = partida.jugador.puntuacio,
+            salaActual = partida.salaActual,
+            iniciada = partida.iniciada,
+            finalitzada = partida.finalitzada,
+            inventari = partida.jugador.inventari.mostrarObjectes()
+        )
+
+        guardarPartida(partidaGuardada, ruta) // Guarda la partida en formato JSON
     }
 }
