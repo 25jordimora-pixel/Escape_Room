@@ -4,6 +4,8 @@ import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import dades.PartidaGuardada
 import java.io.File
+import logica.Jugador
+import logica.Sala
 import logica.Partida
 
 class PartidaFitxerRepository {
@@ -89,5 +91,43 @@ class PartidaFitxerRepository {
         )
 
         guardarPartida(partidaGuardada, ruta) // Guarda la partida en formato JSON
+    }
+
+    // Recupera una partida y reconstruye el objeto Partida
+    fun recuperarPartida(ruta: String, sales: List<Sala>): Partida? {
+
+        // Recuperamos los datos guardados en JSON
+        val partidaGuardada = carregarPartida(ruta) ?: return null
+
+        // Comprobamos que la sala guardada exista
+        if (partidaGuardada.salaActual !in sales.indices) {
+            println("Error: la sala guardada no existe.")
+            return null
+        }
+
+        // Reconstruimos el jugador
+        val jugador = Jugador(partidaGuardada.nomJugador)
+
+        // Restauramos su puntuación
+        jugador.afegirPunts(partidaGuardada.puntuacio)
+
+        // Restauramos su inventario
+        for (objecte in partidaGuardada.inventari) {
+            jugador.agafarObjecte(objecte)
+        }
+
+        // Creamos la partida
+        val partida = Partida(jugador, sales)
+
+        // Restauramos el estado de la partida
+        partida.restaurarEstat(
+            partidaGuardada.salaActual,
+            partidaGuardada.iniciada,
+            partidaGuardada.finalitzada
+        )
+
+        println("Partida recuperada correctamente.")
+
+        return partida
     }
 }
