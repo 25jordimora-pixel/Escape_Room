@@ -17,34 +17,34 @@ const val RUTA_PARTIDA = "dades/partida.json"
 
 // Al ejecutar el programa se recorre en orden todo lo implementado en la RA1
 fun main() {
-    println("Escape Room · Demostració de la RA1")
+    println("Escape Room · Demostración de la RA1")
 
-    titol("1. Conversió del catàleg: CSV a JSON")
+    titol("1. Conversión del catálogo: CSV a JSON")
     ConversorCsvJson().convertirCsvAJson(RUTA_CSV, RUTA_JSON_OBJECTES)
 
-    titol("2. Accés seqüencial")
+    titol("2. Acceso secuencial")
     DemoAccesFitxers().demoAccesSeqüencial()
 
-    titol("3. Accés aleatori")
+    titol("3. Acceso aleatorio")
     DemoAccesFitxers().demoAccesAleatori()
 
-    titol("4. Gestió de fitxers i carpetes")
+    titol("4. Gestión de archivos y carpetas")
     demoGestioFitxers()
 
-    titol("5. Configuració: desar i carregar")
+    titol("5. Configuración: guardar y cargar")
     demoConfiguracio()
 
-    titol("6. Partida: desar i recuperar")
+    titol("6. Partida: guardar y recuperar")
     demoPartida()
 
-    titol("7. Gestió d'errors per a fitxers inexistents")
+    titol("7. Gestión de errores para archivos inexistentes")
     demoErrors()
 
-    titol("8. Fitxers generats a la carpeta dades/")
+    titol("8. Archivos generados en la carpeta dades/")
     llistarFitxersGenerats()
 
     println()
-    println("Fi de la demostració")
+    println("Fin de la demostración.")
 }
 
 fun titol(text: String) {
@@ -71,16 +71,16 @@ fun demoConfiguracio() {
     val configuracio = repositori.carregarConfiguracio(RUTA_CONFIG)
 
     if (configuracio != null) {
-        println("Configuració recuperada: temps màxim = ${configuracio.tempsMaxim}, punts per sala = ${configuracio.puntsPerSala}")
+        println("Configuración recuperada: tiempo máximo = ${configuracio.tempsMaxim}, puntos por sala = ${configuracio.puntsPerSala}")
     }
 }
 
 // Crea una partida, la guarda en JSON y la recupera para comprobar que los datos se conservan
 fun demoPartida() {
     val sales = listOf(
-        Sala(1, "Despatx", "Un despatx amb un calaix tancat."),
-        Sala(2, "Laboratori", "Un laboratori ple de fórmules."),
-        Sala(3, "Sala de servidors", "Una sala amb racks de servidors.")
+        Sala(1, "Despacho", "Un despacho con un cajón cerrado."),
+        Sala(2, "Laboratorio", "Un laboratorio lleno de fórmulas."),
+        Sala(3, "Sala de servidores", "Una sala con racks de servidores.")
     )
 
     val objectes = CatalegFitxerRepository().carregarObjectes(RUTA_CSV)
@@ -90,7 +90,7 @@ fun demoPartida() {
 
     val partida = joc.obtenirPartidaActual()
     if (partida == null) {
-        println("Error: no s'ha pogut crear la partida.")
+        println("Error: no se ha podido crear la partida.")
         return
     }
 
@@ -108,19 +108,19 @@ fun demoPartida() {
         println("Jugador: ${recuperada.jugador.nom}")
         println("Punts: ${recuperada.jugador.puntuacio}")
         println("Sala actual: ${recuperada.obtenirSalaActual()?.nom}")
-        println("Inventari: ${recuperada.jugador.inventari.mostrarObjectes().map { it.nom }}")
+        println("Inventario: ${recuperada.jugador.inventari.mostrarObjectes().map { it.nom }}")
     }
 }
 
 // Intenta leer archivos que no existen para comprobar que el juego avisa y no se detiene
 fun demoErrors() {
-    println("Catàleg CSV inexistent:")
+    println("Catálogo CSV inexistente:")
     CatalegFitxerRepository().carregarObjectes("dades/no_existeix.csv")
 
-    println("Partida inexistent:")
+    println("Partida inexistente:")
     PartidaFitxerRepository().carregarPartida("dades/no_existeix.json")
 
-    println("Configuració inexistent:")
+    println("Configuración inexistente:")
     ConfiguracioFitxerRepository().carregarConfiguracio("dades/no_existeix.json")
 }
 
@@ -129,7 +129,7 @@ fun llistarFitxersGenerats() {
     val fitxers = File("dades").listFiles()?.sortedBy { it.name }
 
     if (fitxers.isNullOrEmpty()) {
-        println("La carpeta dades/ està buida.")
+        println("La carpeta dades/ está vacía.")
         return
     }
 
