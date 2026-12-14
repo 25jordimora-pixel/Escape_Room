@@ -1,6 +1,6 @@
 {
-  "nomJugador": "Jordi",
-  "puntuacio": 100,
+  "nomJugador": "Jugador",
+  "puntuacio": 50,
   "salaActual": 1,
   "iniciada": true,
   "finalitzada": false,
@@ -8,13 +8,7 @@
     {
       "id": 1,
       "nom": "Llave",
-      "descripcio": "Abre la primera puerta",
-      "esAgafable": true
-    },
-    {
-      "id": 2,
-      "nom": "Linterna",
-      "descripcio": "Ilumina habitaciones",
+      "descripcio": "Llave para abrir la primera puerta",
       "esAgafable": true
     }
   ]

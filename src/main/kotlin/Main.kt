@@ -17,9 +17,9 @@ const val RUTA_PARTIDA = "dades/partida.json"
 
 // Al ejecutar el programa se recorre en orden todo lo implementado en la RA1
 fun main() {
-    println("=== Escape Room · Demostració de la RA1 ===")
+    println("Escape Room · Demostració de la RA1")
 
-    titol("1. Conversió del catàleg: CSV -> JSON")
+    titol("1. Conversió del catàleg: CSV a JSON")
     ConversorCsvJson().convertirCsvAJson(RUTA_CSV, RUTA_JSON_OBJECTES)
 
     titol("2. Accés seqüencial")
@@ -28,7 +28,7 @@ fun main() {
     titol("3. Accés aleatori")
     DemoAccesFitxers().demoAccesAleatori()
 
-    titol("4. Gestió de fitxers i carpetes (crear, copiar, moure, eliminar)")
+    titol("4. Gestió de fitxers i carpetes")
     demoGestioFitxers()
 
     titol("5. Configuració: desar i carregar")
@@ -37,19 +37,19 @@ fun main() {
     titol("6. Partida: desar i recuperar")
     demoPartida()
 
-    titol("7. Gestió d'errors (fitxers inexistents)")
+    titol("7. Gestió d'errors per a fitxers inexistents")
     demoErrors()
 
     titol("8. Fitxers generats a la carpeta dades/")
     llistarFitxersGenerats()
 
     println()
-    println("=== Fi de la demostració ===")
+    println("Fi de la demostració")
 }
 
 fun titol(text: String) {
     println()
-    println("--- $text ---")
+    println("$text")
 }
 
 // Recorre las cuatro operaciones de GestioFitxers en orden
